@@ -1,105 +1,290 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MON BPC - Professeurs IA Maths</title>
+<meta name="theme-color" content="#101b35">
+<title>MON BPC - Professeur Diallo</title>
 <style>
-body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
-h1{text-align:center;font-size:22px}
-h2{font-size:18px}
-.card{background:white;color:#111;border-radius:18px;padding:15px;margin:10px 0}
-button{width:100%;padding:13px;margin:6px 0;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
-.bleu{background:#2563eb;color:white}
-.vert{background:#16a34a;color:white}
-.orange{background:#f59e0b;color:white}
-.gris{background:#e5e7eb}
-#detail{display:none}
-.ex{border:1px solid #ddd;border-radius:12px;padding:10px;margin:8px 0}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f4fa;color:#17233b}
+header{background:#101b35;color:white;padding:23px 18px}
+header h1{margin:0;font-size:27px}
+header p{color:#c8d5ed;margin-bottom:0}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;background:white;position:sticky;top:0;z-index:2}
+nav button{border:0;border-radius:9px;padding:12px;background:#e9eef8;color:#17233b;font-weight:bold;white-space:nowrap}
+nav button.active{background:#1768df;color:white}
+main{padding:16px;max-width:850px;margin:auto}
+.card{background:white;padding:19px;border-radius:14px;margin:13px 0;box-shadow:0 3px 12px #17233b12}
+h2{color:#174b9b;font-size:22px}
+h3{color:#1768df}
+p,li{line-height:1.65}
+.tag{background:#e8f1ff;color:#1556ae;padding:6px 10px;border-radius:7px;font-size:12px}
+button.primary{background:#1768df;color:white;border:0;padding:13px;border-radius:9px;font-weight:bold}
+button.secondary{background:#e8eef8;color:#174b9b;border:0;padding:11px;border-radius:9px}
+input,textarea{width:100%;padding:13px;border:1px solid #ccd5e3;border-radius:9px;margin:8px 0;font-size:16px}
+.exercise{border-left:4px solid #1768df;padding:12px;background:#f5f8ff;margin:14px 0}
+.answer{display:none;background:#e9f8ed;padding:12px;border-radius:9px;margin-top:10px}
+.screen{display:none}
+.screen.active{display:block}
+footer{text-align:center;padding:25px;color:#758198}
+.chat{height:300px;overflow:auto;background:#f4f6fa;padding:12px;border-radius:10px}
+.msg{padding:11px;margin:9px 0;border-radius:10px;max-width:90%;line-height:1.5}
+.bot{background:#e4edfc}
+.user{background:#d8f4df;margin-left:auto}
 </style>
 </head>
 <body>
-<h1>📚 MON BPC - Professeurs IA Maths</h1>
-<p style="text-align:center">Le Prof explique jusqu'au milieu. Il ne donne pas la réponse. Il fait réfléchir.</p>
 
-<div id="menu"></div>
+<header>
+<h1>📚 MON BPC</h1>
+<p>Apprendre • Comprendre • S'exercer • Réussir</p>
+<p><strong>Professeur Diallo</strong> – Votre accompagnateur scolaire</p>
+</header>
 
-<div id="detail" class="card">
-<button class="gris" onclick="retour()">⬅ Retour aux chapitres</button>
-<h2 id="titre"></h2>
-<p><b>📝 Résumé :</b> <span id="resume"></span></p>
-<p><b>👨🏾‍🏫 Explication du Prof :</b> <span id="expli"></span></p>
-<button class="bleu" onclick="parlerProf()">🎤 LE PROFESSEUR PARLE</button>
-<button class="orange" onclick="demanderIndice()">💡 DEMANDER UN INDICE</button>
-<h3>✅ 15 Exercices avec le Prof</h3>
-<div id="avecProf"></div>
-<h3>� homework - 35 Devoirs à faire seul</h3>
-<p>Pas d'aide. Tu te débrouilles. Tu réfléchis.</p>
-<div id="devoirs"></div>
-<button class="vert" onclick="parlerProf()">🗣️ JE RÉPONDS À L'ORAL</button>
+<nav>
+<button class="active" onclick="show('home',this)">Accueil</button>
+<button onclick="show('maths',this)">Mathématiques</button>
+<button onclick="show('exercises',this)">Exercices</button>
+<button onclick="show('results',this)">Mes notes</button>
+<button onclick="show('teacher',this)">Professeur IA</button>
+</nav>
+
+<main>
+
+<section id="home" class="screen active">
+<div class="card">
+<span class="tag">ESPACE ÉLÈVE</span>
+<h2>Bienvenue dans MON BPC !</h2>
+<p>Ton application pour préparer le Brevet. Étudie tes cours, découvre les méthodes de résolution et entraîne-toi avec des exercices complets.</p>
+<button class="primary" onclick="show('maths',document.querySelectorAll('nav button')[1])">Commencer les mathématiques</button>
+</div>
+<div class="card">
+<h3>📖 Les matières</h3>
+<p>🔢 Mathématiques – Disponible</p>
+<p>🌍 Français – À développer</p>
+<p>🇬🇧 Anglais – À développer</p>
+<p>🔬 Sciences – À développer</p>
+<p>📜 Histoire-Géographie – À développer</p>
+</div>
+<div class="card">
+<h3>🎯 Notre objectif</h3>
+<p>Comprendre les leçons, réussir les exercices et progresser jusqu'à obtenir une excellente note au BPC.</p>
+</div>
+</section>
+
+<section id="maths" class="screen">
+<div class="card">
+<h2>🔢 Mathématiques</h2>
+<p>Choisis ton chapitre pour commencer à apprendre.</p>
 </div>
 
+<div class="card">
+<span class="tag">CHAPITRE 1</span>
+<h2>Calcul numérique et algébrique</h2>
+<h3>1. Les nombres relatifs</h3>
+<p>Un nombre relatif est un nombre positif ou négatif.</p>
+<p>Exemples : -5 ; -2 ; 0 ; +3 ; +8.</p>
+<h3>2. Les règles de calcul</h3>
+<ul>
+<li>La somme de deux nombres positifs est positive.</li>
+<li>La somme de deux nombres négatifs est négative.</li>
+<li>La multiplication de deux nombres de même signe donne un résultat positif.</li>
+<li>La multiplication de deux nombres de signes contraires donne un résultat négatif.</li>
+</ul>
+<h3>3. Les fractions</h3>
+<p>Une fraction s'écrit sous la forme a/b, avec b différent de zéro.</p>
+<p>Pour additionner deux fractions de même dénominateur, on additionne les numérateurs et on conserve le dénominateur.</p>
+<p><strong>Exemple :</strong></p>
+<p>2/5 + 1/5 = 3/5.</p>
+<h3>4. Développement</h3>
+<p>La distributivité permet de développer une expression :</p>
+<p>a(b+c) = ab+ac.</p>
+<p><strong>Exemple :</strong> 3(x+4) = 3x+12.</p>
+<div class="exercise">
+<strong>Exercice 1 – Calculs</strong>
+<p>Calculer et simplifier :</p>
+<ol>
+<li>A = (-8)+(+13)-(-4)</li>
+<li>B = (-6) × (+7)</li>
+<li>C = 3/4 + 5/8</li>
+<li>D = 5(2x-3)+3(x+4)</li>
+</ol>
+<button class="secondary" onclick="toggle('corr1')">Voir la correction</button>
+<div id="corr1" class="answer">
+<p>A = 9</p>
+<p>B = -42</p>
+<p>C = 11/8</p>
+<p>D = 13x-3</p>
+</div>
+</div>
+<div class="exercise">
+<strong>Exercice 2 – Factorisation</strong>
+<p>Factoriser les expressions suivantes :</p>
+<ol>
+<li>A = 5x+15</li>
+<li>B = 7x-21</li>
+<li>C = 4x²+8x</li>
+</ol>
+<button class="secondary" onclick="toggle('corr2')">Voir la correction</button>
+<div id="corr2" class="answer">
+<p>A = 5(x+3)</p>
+<p>B = 7(x-3)</p>
+<p>C = 4x(x+2)</p>
+</div>
+</div>
+</div>
+
+<div class="card">
+<span class="tag">CHAPITRE 2</span>
+<h2>Équations du premier degré</h2>
+<h3>1. Définition</h3>
+<p>Une équation est une égalité qui contient une ou plusieurs inconnues.</p>
+<p>Exemple : 2x+5=13.</p>
+<h3>2. Résolution</h3>
+<p>Pour résoudre une équation, on cherche la valeur de x qui rend l'égalité vraie.</p>
+<p><strong>Exemple détaillé :</strong></p>
+<p>2x + 5 = 13</p>
+<p>2x = 13 - 5</p>
+<p>2x = 8</p>
+<p>x = 8/2</p>
+<p><strong>Donc x = 4.</strong></p>
+<h3>3. Vérification</h3>
+<p>On remplace x par 4 :</p>
+<p>2 × 4 + 5 = 13.</p>
+<p>8 + 5 = 13. L'égalité est vraie.</p>
+<div class="exercise">
+<strong>Exercice 3 – Résolution</strong>
+<p>Résoudre dans R :</p>
+<ol>
+<li>3x + 7 = 22</li>
+<li>5x - 8 = 2</li>
+<li>4(x+2) = 24</li>
+<li>7x + 3 = 2x + 18</li>
+<li>3(2x-1) = 4x+9</li>
+</ol>
+<button class="secondary" onclick="toggle('corr3')">Voir la correction</button>
+<div id="corr3" class="answer">
+<p>1. x = 5</p>
+<p>2. x = 2</p>
+<p>3. x = 4</p>
+<p>4. x = 3</p>
+<p>5. x = 6</p>
+</div>
+</div>
+<div class="exercise">
+<strong>Exercice 4 – Problème</strong>
+<p>Un père a 40 ans. Son fils a 10 ans. Dans combien d'années l'âge du père sera-t-il le double de celui du fils ?</p>
+<button class="secondary" onclick="toggle('corr4')">Voir la correction</button>
+<div id="corr4" class="answer">
+<p>Soit x le nombre d'années recherchées.</p>
+<p>40+x = 2(10+x)</p>
+<p>40+x = 20+2x</p>
+<p>20 = x</p>
+<p><strong>Réponse : dans 20 ans.</strong></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="exercises" class="screen">
+<div class="card">
+<h2>📝 Entraînement général</h2>
+<p>Réponds aux questions pour tester tes connaissances.</p>
+<div id="quiz"></div>
+<button class="primary" onclick="grade()">Corriger mon travail</button>
+<h3 id="score"></h3>
+</div>
+</section>
+
+<section id="results" class="screen">
+<div class="card">
+<h2>🏆 Mes résultats</h2>
+<p>Dernière note :</p>
+<h1 id="lastScore">-- / 20</h1>
+<p id="progress">Effectue un exercice pour commencer ton suivi.</p>
+</div>
+</section>
+
+<section id="teacher" class="screen">
+<div class="card">
+<h2>👨‍🏫 Professeur Diallo</h2>
+<span class="tag">ASSISTANT PÉDAGOGIQUE MON BPC</span>
+<p>Pose une question sur les mathématiques et les matières du BPC.</p>
+<div class="chat" id="chat">
+<div class="msg bot">Bonjour ! Je suis le Professeur Diallo. Je peux t'aider à comprendre tes leçons, résoudre des exercices et préparer ton BPC. Quelle est ta question ?</div>
+</div>
+<input id="question" placeholder="Écris ta question ici...">
+<button class="primary" onclick="ask()">Envoyer ma question</button>
+</div>
+</section>
+
+</main>
+<footer>MON BPC © 2026 – Professeur Diallo</footer>
+
 <script>
-const chapitres = [
-{id:1,cat:"Géométrique",t:"1. Propriété de Thalès",r:"Si deux droites sont parallèles, elles coupent deux sécantes en segments proportionnels.",e:"On a un triangle, une droite parallèle à un côté. On ne calcule pas tout. D'abord, qu'est-ce qu'on connaît ? Quels sont les segments ? Réfléchis : quelle fraction on peut écrire ?"},
-{id:2,cat:"Géométrique",t:"2. Triangle Rectangle - Trigonométrie",r:"Dans un triangle rectangle, sin, cos, tan relient angles et côtés.",e:"On ne donne pas la formule directe. D'abord, quel est l'hypoténuse ? Quel est le côté opposé ? Réfléchis, quel rapport on utilise ?"},
-{id:3,cat:"Géométrique",t:"3. Vecteurs",r:"Un vecteur a une direction, un sens et une longueur.",e:"On ne dessine pas tout. D'abord, d'où part le vecteur ? Où il arrive ? Réfléchis."},
-{id:4,cat:"Géométrique",t:"4. Coordonnées d'un Vecteur",r:"On calcule avec les coordonnées : xB - xA, yB - yA.",e:"On ne calcule pas tout. D'abord, quelles sont les coordonnées de A ? Et de B ? Réfléchis."},
-{id:5,cat:"Géométrique",t:"5. Équations d'une Droite",r:"Une droite : y = ax + b. a c'est la pente, b l'ordonnée.",e:"On ne donne pas a et b. D'abord, la droite monte ou descend ? Réfléchis."},
-{id:6,cat:"Géométrique",t:"6. Angles Inscrits",r:"L'angle au centre est le double de l'angle inscrit.",e:"On ne donne pas la mesure. D'abord, où est le centre ? Quel arc on regarde ? Réfléchis."},
-{id:7,cat:"Géométrique",t:"7. Symétries et Translations",r:"Symétrie conserve les distances, translation glisse la figure.",e:"On ne dessine pas l'image. D'abord, quel est l'axe ? Quel est le vecteur ? Réfléchis."},
-{id:8,cat:"Géométrique",t:"8. Rotations et Homothéties",r:"Rotation tourne, homothétie agrandit ou réduit.",e:"On ne donne pas l'image. D'abord, quel est le centre ? Quel est l'angle ? Réfléchis."},
-{id:9,cat:"Géométrique",t:"9. Pyramides et Cônes",r:"Volume pyramide = (Base x hauteur) / 3. Cône pareil.",e:"On ne calcule pas tout. D'abord, c'est quoi la base ? C'est quoi la hauteur ? Réfléchis."},
-{id:10,cat:"Numérique",t:"10. Calcul Littéral",r:"On développe, on factorise, on simplifie avec x.",e:"On ne développe pas tout. D'abord, qu'est-ce qu'on doit multiplier ? Réfléchis. Quelle identité ?"},
-{id:11,cat:"Numérique",t:"11. Racines Carrées",r:"Racine carrée de a² = a. On simplifie √a x √b.",e:"On ne simplifie pas tout. D'abord, est-ce qu'on peut décomposer le nombre ? Réfléchis."},
-{id:12,cat:"Numérique",t:"12. Calcul Numérique",r:"Priorités, fractions, puissances. On calcule étape par étape.",e:"On ne calcule pas tout. D'abord, quelle opération est prioritaire ? Réfléchis."},
-{id:13,cat:"Numérique",t:"13. Équations, Inéquations dans R",r:"On isole x. Pour inéquation, attention au signe quand on divise par négatif.",e:"On ne donne pas x. D'abord, qu'est-ce qu'on doit enlever ? Réfléchis."},
-{id:14,cat:"Numérique",t:"14. Équations dans R x R",r:"Deux équations, deux inconnues. Substitution ou combinaison.",e:"On ne résout pas tout. D'abord, quelle inconnue on peut isoler ? Réfléchis."},
-{id:15,cat:"Numérique",t:"15. Applications Affines",r:"f(x) = ax + b. On calcule image et antécédent.",e:"On ne donne pas l'image. D'abord, tu remplaces x par quoi ? Réfléchis."},
-{id:16,cat:"Numérique",t:"16. Statistiques",r:"Moyenne, médiane, effectifs, fréquences.",e:"On ne donne pas la moyenne. D'abord, combien d'élèves au total ? Réfléchis."}
+function show(id,btn){
+document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
+}
+function toggle(id){
+let e=document.getElementById(id);
+e.style.display=e.style.display==='block'?'none':'block';
+}
+const questions=[
+{q:"Combien font (-5)+(+8) ?",a:["-13","3","13"],c:1},
+{q:"Combien font (-4) × (+3) ?",a:["12","-12","7"],c:1},
+{q:"Résoudre 2x=10.",a:["x=2","x=5","x=10"],c:1},
+{q:"Développer 3(x+2).",a:["3x+2","3x+6","x+6"],c:1},
+{q:"Combien font 1/2 + 1/2 ?",a:["1","1/4","2"],c:0}
 ];
-
-let actuel = null;
-let menu = document.getElementById('menu');
-chapitres.forEach(c=>{
-  let d = document.createElement('div');
-  d.className='card';
-  d.innerHTML = `<b>${c.t}</b><br><small>${c.cat} - Résumé + Explication + IA + 50 Exercices</small><button class="bleu" onclick="ouvrir(${c.id})">OUVRIR LE CHAPITRE ➡️</button>`;
-  menu.appendChild(d);
+const quiz=document.getElementById('quiz');
+questions.forEach((q,i)=>{
+let div=document.createElement('div');
+div.className='exercise';
+div.innerHTML='<strong>Question '+(i+1)+'</strong><p>'+q.q+'</p>';
+q.a.forEach((a,j)=>{
+div.innerHTML+='<label style="display:block;padding:7px"><input style="width:auto" type="radio" name="q'+i+'" value="'+j+'"> '+a+'</label>';
 });
-
-function ouvrir(id){
-  actuel = chapitres.find(x=>x.id===id);
-  document.getElementById('menu').style.display='none';
-  document.getElementById('detail').style.display='block';
-  document.getElementById('titre').innerText = actuel.t;
-  document.getElementById('resume').innerText = actuel.r;
-  document.getElementById('expli').innerText = actuel.e;
-  let a = document.getElementById('avecProf'); a.innerHTML='';
-  for(let i=1;i<=15;i++){
-    a.innerHTML += `<div class="ex"><b>Exercice ${i} - Avec le Prof</b><br>Réfléchis, le Prof t'aide. <button class="orange" onclick="dire('Exercice ${i}. ${actuel.e} Réfléchis, quelle est la première étape ?')">💡 Indice Prof</button></div>`;
-  }
-  let dv = document.getElementById('devoirs'); dv.innerHTML='';
-  for(let i=16;i<=50;i++){
-    dv.innerHTML += `<div class="ex"><b>Exercice ${i} - Devoir</b><br>À faire seul, sans aide. Tu te débrouilles.</div>`;
-  }
-  window.scrollTo(0,0);
+quiz.appendChild(div);
+});
+function grade(){
+let score=0;
+questions.forEach((q,i)=>{
+let answer=document.querySelector('input[name="q'+i+'"]:checked');
+if(answer && Number(answer.value)===q.c)score++;
+});
+let note=score/questions.length*20;
+document.getElementById('score').textContent='Résultat : '+score+'/'+questions.length+' – Note : '+note+'/20';
+document.getElementById('lastScore').textContent=note+'/20';
+document.getElementById('progress').textContent='Tu as obtenu '+score+' bonnes réponses sur '+questions.length+'.';
 }
-function retour(){
-  document.getElementById('menu').style.display='block';
-  document.getElementById('detail').style.display='none';
+function ask(){
+let input=document.getElementById('question');
+let q=input.value.trim();
+if(!q)return;
+let chat=document.getElementById('chat');
+chat.innerHTML+='<div class="msg user">'+escapeHTML(q)+'</div>';
+input.value='';
+let t=q.toLowerCase();
+let response="Je suis le Professeur Diallo de MON BPC. Pour le moment, ma base de connaissances est limitée aux premières leçons de mathématiques. Pose-moi une question sur les nombres relatifs, les fractions, le développement ou les équations.";
+if(/bonjour|salut/.test(t))response="Bonjour élève ! Bienvenue dans ton espace de révision. Quelle leçon souhaites-tu travailler ?";
+else if(/fraction/.test(t))response="Une fraction représente une partie d'un tout. Pour additionner deux fractions de même dénominateur, on additionne les numérateurs et on conserve le dénominateur. Exemple : 2/5 + 1/5 = 3/5.";
+else if(/relatif|signe/.test(t))response="Pour multiplier deux nombres relatifs : mêmes signes donnent un résultat positif ; signes contraires donnent un résultat négatif. Exemple : (-4) × (+3) = -12.";
+else if(/developp|développ/.test(t))response="La distributivité : a(b+c)=ab+ac. Exemple : 3(x+4)=3x+12. On multiplie chaque terme de la parenthèse par le nombre extérieur.";
+else if(/equation|équation|resoudre|résoudre/.test(t))response="Pour résoudre une équation, isole l'inconnue. Exemple : 2x+5=13. Donc 2x=8, puis x=4. Vérifie en remplaçant x par 4 dans l'équation initiale.";
+else if(/bpc|brevet|math/.test(t))response="Je peux t'accompagner dans les révisions de mathématiques du BPC. Choisis un chapitre et envoie-moi une question précise ou un exercice.";
+setTimeout(()=>{
+chat.innerHTML+='<div class="msg bot">'+escapeHTML(response)+'</div>';
+chat.scrollTop=chat.scrollHeight;
+},200);
+chat.scrollTop=chat.scrollHeight;
 }
-function dire(texte){
-  let v = new SpeechSynthesisUtterance(texte);
-  v.lang='fr-FR'; v.rate=0.9;
-  speechSynthesis.cancel(); speechSynthesis.speak(v);
-  alert(texte);
-}
-function parlerProf(){
-  if(actuel) dire("Bonjour. Chapitre : "+actuel.t+". "+actuel.e+" Je ne te donne pas la réponse. Réfléchis.");
-}
-function demanderIndice(){
-  if(actuel) dire("Indice : "+actuel.e+" Quelle est la première étape ? Réfléchis bien.");
+function escapeHTML(s){
+return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 }
 </script>
 </body>
