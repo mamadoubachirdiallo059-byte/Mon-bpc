@@ -2,83 +2,104 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MON BPC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MON BPC - Professeurs IA Maths</title>
 <style>
-body{margin:0;font-family:Arial;background:#f2f4f8;color:#111}
-header{background:#174ea6;color:white;padding:18px;text-align:center}
-header h1{margin:0;font-size:28px}
-header p{margin:5px 0 0;opacity:.9}
-.menu{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px}
-button{border:0;background:#174ea6;color:white;padding:12px 14px;border-radius:10px;font-size:15px}
-button.active{background:#ff9800}
-.box{background:white;margin:10px;border-radius:12px;padding:16px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
-.lecon{display:none}
-.lecon.show{display:block}
-h2{color:#174ea6;margin-top:0}
+body{font-family:Arial;background:#0f172a;color:white;margin:0;padding:15px}
+h1{text-align:center;font-size:22px}
+h2{font-size:18px}
+.card{background:white;color:#111;border-radius:18px;padding:15px;margin:10px 0}
+button{width:100%;padding:13px;margin:6px 0;border:none;border-radius:12px;font-weight:bold;font-size:16px;cursor:pointer}
+.bleu{background:#2563eb;color:white}
+.vert{background:#16a34a;color:white}
+.orange{background:#f59e0b;color:white}
+.gris{background:#e5e7eb}
+#detail{display:none}
+.ex{border:1px solid #ddd;border-radius:12px;padding:10px;margin:8px 0}
 </style>
 </head>
 <body>
-<header>
-<h1>MON BPC</h1>
-<p>Accueil / Mon BPC</p>
-</header>
+<h1>📚 MON BPC - Professeurs IA Maths</h1>
+<p style="text-align:center">Le Prof explique jusqu'au milieu. Il ne donne pas la réponse. Il fait réfléchir.</p>
 
-<div class="menu">
-<button onclick="ouvrir('maths',this)">Mathématiques numériques</button>
-<button onclick="ouvrir('francais',this)">Français</button>
-<button onclick="ouvrir('physique',this)">Physique</button>
-<button onclick="ouvrir('anglais',this)">Anglais</button>
-</div>
+<div id="menu"></div>
 
-<div class="box">
-<div id="accueil">
-<h2>Bienvenue sur MON BPC</h2>
-<p>Choisis une matière en haut pour voir les leçons détaillées.</p>
-<p><b>Exemple :</b> Appuie sur Mathématiques numériques.</p>
-</div>
-
-<div id="maths" class="lecon">
-<h2>Mathématiques numériques - Leçons détaillées</h2>
-<h3>1. Les nombres réels</h3>
-<p>Les nombres réels regroupent les nombres entiers, décimaux, rationnels et irrationnels. Exemple : -2, 0, 1.5, 3, √2, π.</p>
-<p><b>Exercice :</b> Classe ces nombres : -3, 2.5, √4, π</p>
-<h3>2. Les fonctions</h3>
-<p>Une fonction associe à chaque x un seul y. Exemple : f(x) = 2x + 3. Si x=2, alors f(2)=7.</p>
-<h3>3. Les équations</h3>
-<p>Résoudre 2x + 4 = 10. On fait 2x = 6, donc x = 3.</p>
-<h3>4. Les statistiques</h3>
-<p>Moyenne = somme des valeurs / nombre de valeurs. Exemple : notes 10, 12, 14 => Moyenne = 36/3 = 12.</p>
-</div>
-
-<div id="francais" class="lecon">
-<h2>Français - Leçons détaillées</h2>
-<p><b>Grammaire :</b> Le sujet, le verbe, le complément.</p>
-<p><b>Conjugaison :</b> Présent, futur, passé composé.</p>
-<p><b>Exemple :</b> Je mange, tu manges, il mange.</p>
-</div>
-
-<div id="physique" class="lecon">
-<h2>Physique - Leçons détaillées</h2>
-<p><b>Vitesse :</b> v = distance / temps. Exemple : 100m en 10s = 10 m/s.</p>
-<p><b>Force :</b> F = m x a.</p>
-</div>
-
-<div id="anglais" class="lecon">
-<h2>Anglais - Leçons détaillées</h2>
-<p><b>Present :</b> I am, you are, he is.</p>
-<p><b>Exemple :</b> I am a student. I like maths.</p>
-</div>
+<div id="detail" class="card">
+<button class="gris" onclick="retour()">⬅ Retour aux chapitres</button>
+<h2 id="titre"></h2>
+<p><b>📝 Résumé :</b> <span id="resume"></span></p>
+<p><b>👨🏾‍🏫 Explication du Prof :</b> <span id="expli"></span></p>
+<button class="bleu" onclick="parlerProf()">🎤 LE PROFESSEUR PARLE</button>
+<button class="orange" onclick="demanderIndice()">💡 DEMANDER UN INDICE</button>
+<h3>✅ 15 Exercices avec le Prof</h3>
+<div id="avecProf"></div>
+<h3>� homework - 35 Devoirs à faire seul</h3>
+<p>Pas d'aide. Tu te débrouilles. Tu réfléchis.</p>
+<div id="devoirs"></div>
+<button class="vert" onclick="parlerProf()">🗣️ JE RÉPONDS À L'ORAL</button>
 </div>
 
 <script>
-function ouvrir(id, btn){
-document.querySelectorAll('.lecon').forEach(e=>e.classList.remove('show'));
-document.getElementById('accueil').style.display='none';
-document.getElementById(id).classList.add('show');
-document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
-btn.classList.add('active');
-window.scrollTo(0,200);
+const chapitres = [
+{id:1,cat:"Géométrique",t:"1. Propriété de Thalès",r:"Si deux droites sont parallèles, elles coupent deux sécantes en segments proportionnels.",e:"On a un triangle, une droite parallèle à un côté. On ne calcule pas tout. D'abord, qu'est-ce qu'on connaît ? Quels sont les segments ? Réfléchis : quelle fraction on peut écrire ?"},
+{id:2,cat:"Géométrique",t:"2. Triangle Rectangle - Trigonométrie",r:"Dans un triangle rectangle, sin, cos, tan relient angles et côtés.",e:"On ne donne pas la formule directe. D'abord, quel est l'hypoténuse ? Quel est le côté opposé ? Réfléchis, quel rapport on utilise ?"},
+{id:3,cat:"Géométrique",t:"3. Vecteurs",r:"Un vecteur a une direction, un sens et une longueur.",e:"On ne dessine pas tout. D'abord, d'où part le vecteur ? Où il arrive ? Réfléchis."},
+{id:4,cat:"Géométrique",t:"4. Coordonnées d'un Vecteur",r:"On calcule avec les coordonnées : xB - xA, yB - yA.",e:"On ne calcule pas tout. D'abord, quelles sont les coordonnées de A ? Et de B ? Réfléchis."},
+{id:5,cat:"Géométrique",t:"5. Équations d'une Droite",r:"Une droite : y = ax + b. a c'est la pente, b l'ordonnée.",e:"On ne donne pas a et b. D'abord, la droite monte ou descend ? Réfléchis."},
+{id:6,cat:"Géométrique",t:"6. Angles Inscrits",r:"L'angle au centre est le double de l'angle inscrit.",e:"On ne donne pas la mesure. D'abord, où est le centre ? Quel arc on regarde ? Réfléchis."},
+{id:7,cat:"Géométrique",t:"7. Symétries et Translations",r:"Symétrie conserve les distances, translation glisse la figure.",e:"On ne dessine pas l'image. D'abord, quel est l'axe ? Quel est le vecteur ? Réfléchis."},
+{id:8,cat:"Géométrique",t:"8. Rotations et Homothéties",r:"Rotation tourne, homothétie agrandit ou réduit.",e:"On ne donne pas l'image. D'abord, quel est le centre ? Quel est l'angle ? Réfléchis."},
+{id:9,cat:"Géométrique",t:"9. Pyramides et Cônes",r:"Volume pyramide = (Base x hauteur) / 3. Cône pareil.",e:"On ne calcule pas tout. D'abord, c'est quoi la base ? C'est quoi la hauteur ? Réfléchis."},
+{id:10,cat:"Numérique",t:"10. Calcul Littéral",r:"On développe, on factorise, on simplifie avec x.",e:"On ne développe pas tout. D'abord, qu'est-ce qu'on doit multiplier ? Réfléchis. Quelle identité ?"},
+{id:11,cat:"Numérique",t:"11. Racines Carrées",r:"Racine carrée de a² = a. On simplifie √a x √b.",e:"On ne simplifie pas tout. D'abord, est-ce qu'on peut décomposer le nombre ? Réfléchis."},
+{id:12,cat:"Numérique",t:"12. Calcul Numérique",r:"Priorités, fractions, puissances. On calcule étape par étape.",e:"On ne calcule pas tout. D'abord, quelle opération est prioritaire ? Réfléchis."},
+{id:13,cat:"Numérique",t:"13. Équations, Inéquations dans R",r:"On isole x. Pour inéquation, attention au signe quand on divise par négatif.",e:"On ne donne pas x. D'abord, qu'est-ce qu'on doit enlever ? Réfléchis."},
+{id:14,cat:"Numérique",t:"14. Équations dans R x R",r:"Deux équations, deux inconnues. Substitution ou combinaison.",e:"On ne résout pas tout. D'abord, quelle inconnue on peut isoler ? Réfléchis."},
+{id:15,cat:"Numérique",t:"15. Applications Affines",r:"f(x) = ax + b. On calcule image et antécédent.",e:"On ne donne pas l'image. D'abord, tu remplaces x par quoi ? Réfléchis."},
+{id:16,cat:"Numérique",t:"16. Statistiques",r:"Moyenne, médiane, effectifs, fréquences.",e:"On ne donne pas la moyenne. D'abord, combien d'élèves au total ? Réfléchis."}
+];
+
+let actuel = null;
+let menu = document.getElementById('menu');
+chapitres.forEach(c=>{
+  let d = document.createElement('div');
+  d.className='card';
+  d.innerHTML = `<b>${c.t}</b><br><small>${c.cat} - Résumé + Explication + IA + 50 Exercices</small><button class="bleu" onclick="ouvrir(${c.id})">OUVRIR LE CHAPITRE ➡️</button>`;
+  menu.appendChild(d);
+});
+
+function ouvrir(id){
+  actuel = chapitres.find(x=>x.id===id);
+  document.getElementById('menu').style.display='none';
+  document.getElementById('detail').style.display='block';
+  document.getElementById('titre').innerText = actuel.t;
+  document.getElementById('resume').innerText = actuel.r;
+  document.getElementById('expli').innerText = actuel.e;
+  let a = document.getElementById('avecProf'); a.innerHTML='';
+  for(let i=1;i<=15;i++){
+    a.innerHTML += `<div class="ex"><b>Exercice ${i} - Avec le Prof</b><br>Réfléchis, le Prof t'aide. <button class="orange" onclick="dire('Exercice ${i}. ${actuel.e} Réfléchis, quelle est la première étape ?')">💡 Indice Prof</button></div>`;
+  }
+  let dv = document.getElementById('devoirs'); dv.innerHTML='';
+  for(let i=16;i<=50;i++){
+    dv.innerHTML += `<div class="ex"><b>Exercice ${i} - Devoir</b><br>À faire seul, sans aide. Tu te débrouilles.</div>`;
+  }
+  window.scrollTo(0,0);
+}
+function retour(){
+  document.getElementById('menu').style.display='block';
+  document.getElementById('detail').style.display='none';
+}
+function dire(texte){
+  let v = new SpeechSynthesisUtterance(texte);
+  v.lang='fr-FR'; v.rate=0.9;
+  speechSynthesis.cancel(); speechSynthesis.speak(v);
+  alert(texte);
+}
+function parlerProf(){
+  if(actuel) dire("Bonjour. Chapitre : "+actuel.t+". "+actuel.e+" Je ne te donne pas la réponse. Réfléchis.");
+}
+function demanderIndice(){
+  if(actuel) dire("Indice : "+actuel.e+" Quelle est la première étape ? Réfléchis bien.");
 }
 </script>
 </body>
